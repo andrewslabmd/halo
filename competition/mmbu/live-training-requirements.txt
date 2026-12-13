@@ -1,0 +1,14 @@
+aiohttp>=3.12
+av==19.0.2
+boto3
+imagecodecs
+inflate64
+nibabel
+orjson
+pillow==13.0.0
+pydicom
+pylibjpeg
+pylibjpeg-libjpeg
+pylibjpeg-openjpeg
+tifffile
+typing_extensions>=4.14

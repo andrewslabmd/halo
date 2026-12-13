@@ -1,0 +1,4 @@
+Output format: After your rationale, output the applicable class label or
+labels as JSON. If multiple labels apply, separate them with a
+comma and a space, for example {"answer": "effusion, cardiomegaly"}. Do
+not include rationale or additional explanation in the JSON.

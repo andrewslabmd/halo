@@ -1,0 +1,6 @@
+Output format: After your rationale, output the bounding box or boxes as JSON
+using pixel coordinates from the image shown and the format
+[x, y, width, height]. Do not use normalized 0–1 coordinates. For one box,
+use {"answer": [x, y, width, height]}. For multiple boxes, use
+{"answer": [[x1, y1, width1, height1], [x2, y2, width2, height2]]}.
+Do not include rationale or additional text in the JSON.

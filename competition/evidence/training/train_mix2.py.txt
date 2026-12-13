@@ -1,0 +1,68 @@
+"""Add timed durable checkpointing to the sealed Halo training recipe."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+from transformers import TrainerCallback
+
+from competition.mmbu.scripts.training import train
+from halo.runtime.collectives import barrier, broadcast_from_rank0
+
+RANK = int(os.environ["RANK"])
+VOLUME_ROOT = "/mnt/mmbu-run/checkpoints"
+ROTATE_SENTINEL = Path("/tmp/mix2-rotate")
+CHECKPOINT_INTERVAL = 45 * 60
+
+
+def emit(event, **fields):
+    os.write(1, ("MIX2 " + json.dumps(dict(event=event, at=time.monotonic(), **fields)) + "\n").encode())
+
+
+class RunClock(TrainerCallback):
+    def on_train_begin(self, args, state, control, **kwargs):
+        self.next_save = time.monotonic() + CHECKPOINT_INTERVAL
+        if RANK == 0:
+            emit("begin", step=state.global_step, max_steps=state.max_steps)
+        if state.max_steps != 6250:
+            raise RuntimeError(f"Expected 6250 steps, got {state.max_steps}")
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if RANK == 0:
+            emit("step", step=state.global_step)
+        if state.global_step % 10 == 0:
+            decision = None
+            if RANK == 0:
+                decision = (time.monotonic() >= self.next_save, ROTATE_SENTINEL.exists())
+            save_due, rotate = broadcast_from_rank0(decision)
+            if state.global_step < state.max_steps:
+                control.should_save |= save_due or rotate
+                control.should_training_stop |= rotate
+        return control
+
+    def on_save(self, args, state, control, **kwargs):
+        if RANK == 0:
+            path = Path(args.output_dir) / f"checkpoint-{state.global_step}"
+            required = ("adapter_config.json", "adapter_model.safetensors", "trainer_state.json", "scheduler.pt")
+            for name in required:
+                if not (path / name).stat().st_size:
+                    raise RuntimeError(f"Empty checkpoint file: {path / name}")
+            subprocess.run(["sync", VOLUME_ROOT], check=True, timeout=180)
+            emit("checkpoint", step=state.global_step, rotate=ROTATE_SENTINEL.exists())
+        barrier()
+        self.next_save = time.monotonic() + CHECKPOINT_INTERVAL
+
+
+def main():
+    build_callbacks = train.sft.configure_balancing_and_build_callbacks
+
+    def callbacks(*args, **kwargs):
+        return [*build_callbacks(*args, **kwargs), RunClock()]
+
+    train.sft.configure_balancing_and_build_callbacks = callbacks
+    train.main()
+
+
+if __name__ == "__main__":
+    main()

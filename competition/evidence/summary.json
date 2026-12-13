@@ -1,0 +1,963 @@
+{
+  "means": {
+    "base": {
+      "task": 14.933333333333335,
+      "context": 28.64,
+      "score": 21.78666666666667,
+      "correct": 112
+    },
+    "tuned": {
+      "task": 47.46666666666667,
+      "context": 86.40666666666667,
+      "score": 66.93666666666667,
+      "correct": 356
+    }
+  },
+  "gain": 45.15,
+  "runs": {
+    "astra": {
+      "task": 39.33333333333333,
+      "context": 36.4,
+      "score": 37.86666666666666,
+      "correct": 295,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 145,
+          "n": 425,
+          "accuracy": 34.11764705882353
+        },
+        "box": {
+          "correct": 26,
+          "n": 83,
+          "accuracy": 31.32530120481928
+        },
+        "location": {
+          "correct": 23,
+          "n": 53,
+          "accuracy": 43.39622641509434
+        },
+        "outline": {
+          "correct": 56,
+          "n": 126,
+          "accuracy": 44.44444444444444
+        },
+        "count": {
+          "correct": 45,
+          "n": 63,
+          "accuracy": 71.42857142857143
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 36.4
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 395,
+          "n": 750,
+          "points": 5.656666666666666
+        },
+        "submodality": {
+          "correct": 310,
+          "n": 639,
+          "points": 3.993333333333333
+        },
+        "specimen": {
+          "correct": 164,
+          "n": 737,
+          "points": 2.208888888888889
+        },
+        "body part": {
+          "correct": 117,
+          "n": 663,
+          "points": 1.5377777777777777
+        },
+        "medical domain": {
+          "correct": 301,
+          "n": 741,
+          "points": 4.121111111111111
+        },
+        "stain": {
+          "correct": 59,
+          "n": 153,
+          "points": 0.6822222222222222
+        }
+      },
+      "rawFallback": {}
+    },
+    "base-1210": {
+      "task": 14.933333333333335,
+      "context": 28.64,
+      "score": 21.78666666666667,
+      "correct": 112,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 53,
+          "n": 425,
+          "accuracy": 12.470588235294118
+        },
+        "box": {
+          "correct": 11,
+          "n": 83,
+          "accuracy": 13.253012048192772
+        },
+        "location": {
+          "correct": 0,
+          "n": 53,
+          "accuracy": 0
+        },
+        "outline": {
+          "correct": 13,
+          "n": 126,
+          "accuracy": 10.317460317460316
+        },
+        "count": {
+          "correct": 35,
+          "n": 63,
+          "accuracy": 55.55555555555556
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 28.64
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 389,
+          "n": 750,
+          "points": 5.377777777777778
+        },
+        "submodality": {
+          "correct": 182,
+          "n": 639,
+          "points": 2.4255555555555555
+        },
+        "specimen": {
+          "correct": 15,
+          "n": 737,
+          "points": 0.2
+        },
+        "body part": {
+          "correct": 137,
+          "n": 663,
+          "points": 1.7822222222222224
+        },
+        "medical domain": {
+          "correct": 296,
+          "n": 741,
+          "points": 3.97
+        },
+        "stain": {
+          "correct": 49,
+          "n": 153,
+          "points": 0.5644444444444444
+        }
+      },
+      "rawFallback": {
+        "task": 25,
+        "context": 6
+      }
+    },
+    "base-1211": {
+      "task": 14.933333333333335,
+      "context": 28.64,
+      "score": 21.78666666666667,
+      "correct": 112,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 53,
+          "n": 425,
+          "accuracy": 12.470588235294118
+        },
+        "box": {
+          "correct": 11,
+          "n": 83,
+          "accuracy": 13.253012048192772
+        },
+        "location": {
+          "correct": 0,
+          "n": 53,
+          "accuracy": 0
+        },
+        "outline": {
+          "correct": 13,
+          "n": 126,
+          "accuracy": 10.317460317460316
+        },
+        "count": {
+          "correct": 35,
+          "n": 63,
+          "accuracy": 55.55555555555556
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 28.64
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 389,
+          "n": 750,
+          "points": 5.377777777777778
+        },
+        "submodality": {
+          "correct": 182,
+          "n": 639,
+          "points": 2.4255555555555555
+        },
+        "specimen": {
+          "correct": 15,
+          "n": 737,
+          "points": 0.2
+        },
+        "body part": {
+          "correct": 137,
+          "n": 663,
+          "points": 1.7822222222222224
+        },
+        "medical domain": {
+          "correct": 296,
+          "n": 741,
+          "points": 3.97
+        },
+        "stain": {
+          "correct": 49,
+          "n": 153,
+          "points": 0.5644444444444444
+        }
+      },
+      "rawFallback": {
+        "task": 25,
+        "context": 6
+      }
+    },
+    "base-1212": {
+      "task": 14.933333333333335,
+      "context": 28.64,
+      "score": 21.78666666666667,
+      "correct": 112,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 53,
+          "n": 425,
+          "accuracy": 12.470588235294118
+        },
+        "box": {
+          "correct": 11,
+          "n": 83,
+          "accuracy": 13.253012048192772
+        },
+        "location": {
+          "correct": 0,
+          "n": 53,
+          "accuracy": 0
+        },
+        "outline": {
+          "correct": 13,
+          "n": 126,
+          "accuracy": 10.317460317460316
+        },
+        "count": {
+          "correct": 35,
+          "n": 63,
+          "accuracy": 55.55555555555556
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 28.64
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 389,
+          "n": 750,
+          "points": 5.377777777777778
+        },
+        "submodality": {
+          "correct": 182,
+          "n": 639,
+          "points": 2.4255555555555555
+        },
+        "specimen": {
+          "correct": 15,
+          "n": 737,
+          "points": 0.2
+        },
+        "body part": {
+          "correct": 137,
+          "n": 663,
+          "points": 1.7822222222222224
+        },
+        "medical domain": {
+          "correct": 296,
+          "n": 741,
+          "points": 3.97
+        },
+        "stain": {
+          "correct": 49,
+          "n": 153,
+          "points": 0.5644444444444444
+        }
+      },
+      "rawFallback": {
+        "task": 25,
+        "context": 6
+      }
+    },
+    "continuation": {
+      "task": 47.46666666666667,
+      "context": 83.71333333333334,
+      "score": 65.59,
+      "correct": 356,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 181,
+          "n": 425,
+          "accuracy": 42.58823529411765
+        },
+        "box": {
+          "correct": 56,
+          "n": 83,
+          "accuracy": 67.46987951807229
+        },
+        "location": {
+          "correct": 12,
+          "n": 53,
+          "accuracy": 22.641509433962266
+        },
+        "outline": {
+          "correct": 61,
+          "n": 126,
+          "accuracy": 48.41269841269841
+        },
+        "count": {
+          "correct": 46,
+          "n": 63,
+          "accuracy": 73.01587301587301
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 83.71333333333334
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 718,
+          "n": 750,
+          "points": 9.975555555555555
+        },
+        "submodality": {
+          "correct": 600,
+          "n": 639,
+          "points": 7.931111111111111
+        },
+        "specimen": {
+          "correct": 708,
+          "n": 737,
+          "points": 9.738888888888889
+        },
+        "body part": {
+          "correct": 309,
+          "n": 663,
+          "points": 4.12
+        },
+        "medical domain": {
+          "correct": 617,
+          "n": 741,
+          "points": 8.548888888888891
+        },
+        "stain": {
+          "correct": 132,
+          "n": 153,
+          "points": 1.5422222222222224
+        }
+      },
+      "rawFallback": {
+        "task": 1
+      }
+    },
+    "gemma": {
+      "task": 15.866666666666667,
+      "context": 30.482222222222223,
+      "score": 23.174444444444447,
+      "correct": 119,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 56,
+          "n": 425,
+          "accuracy": 13.176470588235295
+        },
+        "box": {
+          "correct": 22,
+          "n": 83,
+          "accuracy": 26.506024096385545
+        },
+        "location": {
+          "correct": 1,
+          "n": 53,
+          "accuracy": 1.8867924528301887
+        },
+        "outline": {
+          "correct": 11,
+          "n": 126,
+          "accuracy": 8.73015873015873
+        },
+        "count": {
+          "correct": 29,
+          "n": 63,
+          "accuracy": 46.03174603174603
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 30.482222222222223
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 305,
+          "n": 750,
+          "points": 4.442222222222223
+        },
+        "submodality": {
+          "correct": 175,
+          "n": 639,
+          "points": 2.325555555555556
+        },
+        "specimen": {
+          "correct": 3,
+          "n": 737,
+          "points": 0.043333333333333335
+        },
+        "body part": {
+          "correct": 186,
+          "n": 663,
+          "points": 2.4955555555555557
+        },
+        "medical domain": {
+          "correct": 387,
+          "n": 741,
+          "points": 5.296666666666667
+        },
+        "stain": {
+          "correct": 55,
+          "n": 153,
+          "points": 0.6377777777777778
+        }
+      },
+      "rawFallback": {}
+    },
+    "medgemma": {
+      "task": 19.2,
+      "context": 30.72666666666667,
+      "score": 24.963333333333335,
+      "correct": 144,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 81,
+          "n": 425,
+          "accuracy": 19.058823529411764
+        },
+        "box": {
+          "correct": 12,
+          "n": 83,
+          "accuracy": 14.457831325301203
+        },
+        "location": {
+          "correct": 0,
+          "n": 53,
+          "accuracy": 0
+        },
+        "outline": {
+          "correct": 23,
+          "n": 126,
+          "accuracy": 18.253968253968253
+        },
+        "count": {
+          "correct": 28,
+          "n": 63,
+          "accuracy": 44.44444444444444
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 30.72666666666667
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 329,
+          "n": 750,
+          "points": 4.78
+        },
+        "submodality": {
+          "correct": 169,
+          "n": 639,
+          "points": 2.2455555555555557
+        },
+        "specimen": {
+          "correct": 68,
+          "n": 737,
+          "points": 0.9166666666666666
+        },
+        "body part": {
+          "correct": 185,
+          "n": 663,
+          "points": 2.4711111111111115
+        },
+        "medical domain": {
+          "correct": 349,
+          "n": 741,
+          "points": 4.845555555555556
+        },
+        "stain": {
+          "correct": 9,
+          "n": 153,
+          "points": 0.10444444444444444
+        }
+      },
+      "rawFallback": {
+        "task": 113,
+        "context": 12
+      }
+    },
+    "opus": {
+      "task": 42.13333333333333,
+      "context": 32.608888888888885,
+      "score": 37.371111111111105,
+      "correct": 316,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 165,
+          "n": 425,
+          "accuracy": 38.82352941176471
+        },
+        "box": {
+          "correct": 37,
+          "n": 83,
+          "accuracy": 44.57831325301205
+        },
+        "location": {
+          "correct": 20,
+          "n": 53,
+          "accuracy": 37.735849056603776
+        },
+        "outline": {
+          "correct": 71,
+          "n": 126,
+          "accuracy": 56.34920634920635
+        },
+        "count": {
+          "correct": 23,
+          "n": 63,
+          "accuracy": 36.507936507936506
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 32.608888888888885
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 362,
+          "n": 750,
+          "points": 5.156666666666667
+        },
+        "submodality": {
+          "correct": 241,
+          "n": 639,
+          "points": 3.082222222222222
+        },
+        "specimen": {
+          "correct": 8,
+          "n": 737,
+          "points": 0.11
+        },
+        "body part": {
+          "correct": 178,
+          "n": 663,
+          "points": 2.3144444444444447
+        },
+        "medical domain": {
+          "correct": 340,
+          "n": 741,
+          "points": 4.6033333333333335
+        },
+        "stain": {
+          "correct": 89,
+          "n": 153,
+          "points": 1.037777777777778
+        }
+      },
+      "rawFallback": {}
+    },
+    "qwen2": {
+      "task": 23.466666666666665,
+      "context": 33.44444444444444,
+      "score": 28.455555555555556,
+      "correct": 176,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 87,
+          "n": 425,
+          "accuracy": 20.47058823529412
+        },
+        "box": {
+          "correct": 17,
+          "n": 83,
+          "accuracy": 20.481927710843372
+        },
+        "location": {
+          "correct": 1,
+          "n": 53,
+          "accuracy": 1.8867924528301887
+        },
+        "outline": {
+          "correct": 28,
+          "n": 126,
+          "accuracy": 22.22222222222222
+        },
+        "count": {
+          "correct": 43,
+          "n": 63,
+          "accuracy": 68.25396825396825
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 33.44444444444444
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 371,
+          "n": 750,
+          "points": 5.413333333333333
+        },
+        "submodality": {
+          "correct": 121,
+          "n": 639,
+          "points": 1.608888888888889
+        },
+        "specimen": {
+          "correct": 69,
+          "n": 737,
+          "points": 0.9233333333333335
+        },
+        "body part": {
+          "correct": 167,
+          "n": 663,
+          "points": 2.2300000000000004
+        },
+        "medical domain": {
+          "correct": 416,
+          "n": 741,
+          "points": 5.675555555555556
+        },
+        "stain": {
+          "correct": 75,
+          "n": 153,
+          "points": 0.8711111111111112
+        }
+      },
+      "rawFallback": {
+        "context": 2,
+        "task": 14
+      }
+    },
+    "qwen4": {
+      "task": 26.53333333333333,
+      "context": 37.51777777777778,
+      "score": 32.025555555555556,
+      "correct": 199,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 110,
+          "n": 425,
+          "accuracy": 25.882352941176475
+        },
+        "box": {
+          "correct": 20,
+          "n": 83,
+          "accuracy": 24.096385542168676
+        },
+        "location": {
+          "correct": 1,
+          "n": 53,
+          "accuracy": 1.8867924528301887
+        },
+        "outline": {
+          "correct": 23,
+          "n": 126,
+          "accuracy": 18.253968253968253
+        },
+        "count": {
+          "correct": 45,
+          "n": 63,
+          "accuracy": 71.42857142857143
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 37.51777777777778
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 372,
+          "n": 750,
+          "points": 5.427777777777778
+        },
+        "submodality": {
+          "correct": 196,
+          "n": 639,
+          "points": 2.6033333333333335
+        },
+        "specimen": {
+          "correct": 57,
+          "n": 737,
+          "points": 0.77
+        },
+        "body part": {
+          "correct": 263,
+          "n": 663,
+          "points": 3.466666666666667
+        },
+        "medical domain": {
+          "correct": 415,
+          "n": 741,
+          "points": 5.724444444444445
+        },
+        "stain": {
+          "correct": 66,
+          "n": 153,
+          "points": 0.7666666666666667
+        }
+      },
+      "rawFallback": {
+        "task": 2
+      }
+    },
+    "tuned-1210": {
+      "task": 47.46666666666667,
+      "context": 86.40666666666667,
+      "score": 66.93666666666667,
+      "correct": 356,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 180,
+          "n": 425,
+          "accuracy": 42.35294117647059
+        },
+        "box": {
+          "correct": 55,
+          "n": 83,
+          "accuracy": 66.26506024096386
+        },
+        "location": {
+          "correct": 13,
+          "n": 53,
+          "accuracy": 24.528301886792452
+        },
+        "outline": {
+          "correct": 61,
+          "n": 126,
+          "accuracy": 48.41269841269841
+        },
+        "count": {
+          "correct": 47,
+          "n": 63,
+          "accuracy": 74.60317460317461
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 86.40666666666667
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 708,
+          "n": 750,
+          "points": 9.825555555555555
+        },
+        "submodality": {
+          "correct": 577,
+          "n": 639,
+          "points": 7.627777777777778
+        },
+        "specimen": {
+          "correct": 699,
+          "n": 737,
+          "points": 9.547777777777778
+        },
+        "body part": {
+          "correct": 483,
+          "n": 663,
+          "points": 6.476666666666667
+        },
+        "medical domain": {
+          "correct": 595,
+          "n": 741,
+          "points": 8.267777777777777
+        },
+        "stain": {
+          "correct": 125,
+          "n": 153,
+          "points": 1.4577777777777776
+        }
+      },
+      "rawFallback": {}
+    },
+    "tuned-1211": {
+      "task": 47.46666666666667,
+      "context": 86.40666666666667,
+      "score": 66.93666666666667,
+      "correct": 356,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 180,
+          "n": 425,
+          "accuracy": 42.35294117647059
+        },
+        "box": {
+          "correct": 55,
+          "n": 83,
+          "accuracy": 66.26506024096386
+        },
+        "location": {
+          "correct": 13,
+          "n": 53,
+          "accuracy": 24.528301886792452
+        },
+        "outline": {
+          "correct": 61,
+          "n": 126,
+          "accuracy": 48.41269841269841
+        },
+        "count": {
+          "correct": 47,
+          "n": 63,
+          "accuracy": 74.60317460317461
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 86.40666666666667
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 708,
+          "n": 750,
+          "points": 9.825555555555555
+        },
+        "submodality": {
+          "correct": 577,
+          "n": 639,
+          "points": 7.627777777777778
+        },
+        "specimen": {
+          "correct": 699,
+          "n": 737,
+          "points": 9.547777777777778
+        },
+        "body part": {
+          "correct": 483,
+          "n": 663,
+          "points": 6.476666666666667
+        },
+        "medical domain": {
+          "correct": 595,
+          "n": 741,
+          "points": 8.267777777777777
+        },
+        "stain": {
+          "correct": 125,
+          "n": 153,
+          "points": 1.4577777777777776
+        }
+      },
+      "rawFallback": {}
+    },
+    "tuned-1212": {
+      "task": 47.46666666666667,
+      "context": 86.40666666666667,
+      "score": 66.93666666666667,
+      "correct": 356,
+      "images": 750,
+      "by_kind": {
+        "whole": {
+          "correct": 180,
+          "n": 425,
+          "accuracy": 42.35294117647059
+        },
+        "box": {
+          "correct": 55,
+          "n": 83,
+          "accuracy": 66.26506024096386
+        },
+        "location": {
+          "correct": 13,
+          "n": 53,
+          "accuracy": 24.528301886792452
+        },
+        "outline": {
+          "correct": 61,
+          "n": 126,
+          "accuracy": 48.41269841269841
+        },
+        "count": {
+          "correct": 47,
+          "n": 63,
+          "accuracy": 74.60317460317461
+        },
+        "context": {
+          "n": 750,
+          "accuracy": 86.40666666666667
+        }
+      },
+      "fields": {
+        "modality": {
+          "correct": 708,
+          "n": 750,
+          "points": 9.825555555555555
+        },
+        "submodality": {
+          "correct": 577,
+          "n": 639,
+          "points": 7.627777777777778
+        },
+        "specimen": {
+          "correct": 699,
+          "n": 737,
+          "points": 9.547777777777778
+        },
+        "body part": {
+          "correct": 483,
+          "n": 663,
+          "points": 6.476666666666667
+        },
+        "medical domain": {
+          "correct": 595,
+          "n": 741,
+          "points": 8.267777777777777
+        },
+        "stain": {
+          "correct": 125,
+          "n": 153,
+          "points": 1.4577777777777776
+        }
+      },
+      "rawFallback": {}
+    }
+  },
+  "uniquePrompts": 8806,
+  "replies": 19500
+}

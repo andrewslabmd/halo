@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedMinistral 3B — MedHue Labs</title>
+<meta name="description" content="MedMinistral 3B answers questions about biomedical images. Compare eight models on the same 750 images or try MedMinistral in your browser.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=16">
+</head><body>
+<a class="skip" href="#results">Skip to results</a>
+<header>
+<div class="wrap nav"><a href="#top" class="brand"><img src="mark.svg" width="34" height="34" alt="">MedHue Labs</a>
+<nav><a href="#study">Study</a><a href="#cases">Cases</a><a href="#results">Results</a><a href="#release">Resources</a></nav>
+<a href="#demo" class="navrun">Try the model <span>↓</span></a></div>
+</header>
+<main id="top">
+<section class="cover night">
+<div class="wrap hero">
+<div class="photo"><img id="fundus" fetchpriority="high" src="images/fives-c2d796f3.jpg" alt="Color fundus photograph from the FIVES dataset. The full evaluation image is available in Cases."></div>
+<div class="intro">
+<h1>MedMinistral <span>3B</span></h1>
+<p class="dek">Can a fine-tuned 3B model outperform frontier models on biomedical image tasks?</p>
+<div class="actions"><a class="try" href="#demo">Try the model <span>↓</span></a><a class="begin" href="#study">See the results <span>↓</span></a></div>
+</div>
+<div class="caption"><div><strong id="photolabel">Retina</strong><span id="plate">Fundus photograph · FIVES</span></div>
+<a href="#viewer" id="viewcase">View this case ↘</a></div>
+</div></section>
+<section class="wrap chapter" id="study">
+<div class="prose"><h2>What’s inside the box?</h2><p class="lead" id="boxlead"></p></div>
+<div id="boxchart" aria-label="Correct answers on 83 boxed-region questions"></div>
+<div id="duo"></div>
+</section>
+<section class="night build" id="training"><div class="wrap chapter">
+<div class="prose"><h2>From Ministral to MedMinistral</h2><p class="lead">We fine-tuned Ministral 3B on 100,000 biomedical images from 274 datasets, turning existing medical annotations into questions and answers.</p></div>
+<div class="steps" aria-label="Training stages"><button>Original image</button><button>Annotated image</button><button>Training example</button></div>
+<div class="lesson"><div class="trainingphoto"><img src="images/annotated-2615.jpg" id="trace" alt="Optic cup outlined in yellow"></div>
+<div class="record"><p class="by">Chákṣu · Fundus photograph</p>
+<div id="description"><h3 id="stepTitle"></h3><p id="stepText"></p></div>
+<div id="pair"><h3 id="trainq"></h3><p class="trainanswer" id="traina"></p></div></div></div>
+<dl class="counts"><div><dt>Biomedical images</dt><dd>100,000</dd></div><div><dt>Source datasets</dt><dd>274</dd></div><div><dt>Training examples</dt><dd>200,000</dd></div></dl>
+</div></section>
+<section class="wrap chapter" id="cases">
+<h2>What can MedMinistral do?</h2>
+<div class="browse" id="viewer"><label>Example <select id="pick"></select></label><div><button id="prev" aria-label="Previous image">←</button><span id="counter"></span><button id="next" aria-label="Next image">→</button></div></div>
+<div id="examples"></div>
+<div class="reader">
+<div><button class="frame" id="zoom" aria-label="Enlarge image"><img id="input" alt=""><svg id="boxes" aria-hidden="true"></svg><span>⛶</span></button>
+
+<div class="casefoot"><button class="textlink" data-panel="sourcePanel">Image credit</button><span class="foot" id="meta"></span></div></div>
+<div class="casecopy"><h3 id="question"></h3><dl id="answers"></dl>
+<a class="line" href="#demo" id="trycase">Try this image ↓</a></div></div>
+<dialog id="expanded"><button id="close">Close ×</button><div id="detail"></div></dialog>
+</section>
+<section id="results" class="mist"><div class="wrap chapter">
+<div class="prose"><h2 style="text-wrap:balance">MedMinistral 3B outscored frontier models by up to 79%</h2><p class="lead" id="grade">After fine-tuning, MedMinistral scored 79% higher than Claude Opus 5.5 and 77% higher than GPT-6 Astra on our biomedical imaging benchmark.</p></div>
+<table aria-label="Biomedical imaging benchmark scores"><thead><tr><th>Model</th><th>Task</th><th>Context</th><th scope="col" aria-sort="descending">Score / 100 ↓</th></tr></thead><tbody id="models"></tbody></table>
+
+<p class="foot formula">Every question counts equally. Context answers earn partial credit for each correct field.</p>
+<h3>Accuracy by question type</h3>
+<div class="plot">
+<div class="legend"><span>Ministral 3B</span><span>MedMinistral 3B</span></div><div id="bars"></div>
+</div>
+
+<div class="fineprint"><a class="textlink" href="https://github.com/andrewslabmd/halo/blob/work/competition/mmbu/TRAINING.md">Evaluation methodology ↗</a><a class="textlink" id="download" href="results.json" download>Download results ↓</a></div>
+</div></section>
+<section id="demo" class="wrap chapter" aria-labelledby="demotitle">
+<div class="demohead"><h2 id="demotitle">Ask MedMinistral</h2><p>Choose an example or use your own image. Everything runs in your browser.</p></div>
+<div class="lab">
+<div class="imagelab">
+<div class="stage"><img id="preview" src="images/pbc-fcd021a0.jpg" alt="Blood smear"></div>
+<div class="choose"><select id="sample" aria-label="Demo image"></select><label class="upload">Use my image<input aria-label="Use my image" id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+<div id="samples" aria-label="Example images"></div>
+</div>
+<div class="qa">
+
+<form id="composer">
+<label for="ask">Question</label>
+<div class="entry"><textarea id="ask" rows="3" placeholder="Ask about this image…" maxlength="800" required></textarea>
+<div class="sendrow"><span id="hint">Enter to ask</span><button type="submit" id="run">Ask MedMinistral <span aria-hidden="true">↗</span></button></div></div>
+</form>
+<div class="feedback"><progress id="meter" max="100" aria-label="Model loading" hidden></progress>
+<div id="status" role="status" aria-live="polite"></div>
+<p id="loadnote">First use loads 3.7 GB.</p>
+<p id="privacy" hidden>Use a de-identified research image.</p></div>
+<div class="answer"><h3>Answer</h3><div id="answer" aria-live="polite"></div></div>
+</div></div></section>
+<section id="release" class="night"><div class="wrap chapter"><h2>MedMinistral 3B</h2>
+<div class="links" id="materials"></div>
+<div class="identity"><strong>MedHue Labs</strong><br>Mario A. Flores<br>Team lead: @andrewslabmd<br>White Circle Halo Competition · Mistral Post-Training</div>
+<div class="fineprint"><a class="textlink" id="cite" href="medministral.bib" download>Cite this work</a><button class="textlink" data-panel="creditsPanel">Sources and credits</button><button class="textlink" data-panel="platforms">Platforms used</button></div>
+<footer><span>© 2026 MedHue Labs</span><a href="#top">Back to top ↑</a></footer></div></section>
+<dialog class="sheet" id="sourcePanel" aria-label="Image credit"><h3>Image credit</h3><p id="source"></p></dialog>
+<dialog class="sheet" id="fullAnswer" aria-label="Model answer"><h3 id="answerTitle"></h3><p id="longAnswer"></p></dialog>
+<dialog class="sheet" id="platforms" aria-label="Platforms used"><h3>Platforms used</h3><p>We prepared the data on AWS and trained MedMinistral on eight Modal H100s for 4 hours and 48 minutes. We used Modal for evaluation and the Anthropic and OpenAI APIs for the Claude and GPT comparisons. Hugging Face hosts the model, datasets and demo. We built the interactive study with Lovable.</p></dialog>
+<dialog class="sheet" id="creditsPanel" aria-label="Sources and credits"><h3>Sources and credits</h3>
+<p>The image questions follow the MMBU task format. See the <a href="https://github.com/andrewslabmd/halo/blob/work/competition/mmbu/DATA-SOURCES.md">dataset register</a> for the full list of sources. The <a href="https://github.com/andrewslabmd/halo/blob/work/competition/mmbu/RECOVERY.md">recovery guide</a> covers the original images and annotations.</p>
+<p>We resized images for evaluation and drew marks from source annotations where indicated. The marked CholecT50 frame is shared under its original CC BY-NC-SA 4.0 license. The cover is a detail from the first FIVES example. Chákṣu supplied the training and evaluation images of the optic cup. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> apply as indicated.</p><ul id="credits"></ul><p>Archivo by Omnibus-Type, <a href="archivo-license.txt">SIL Open Font License</a>.</p></dialog>
+</main><script src="data.js?v=16"></script><script src="app.js?v=16"></script></body></html>

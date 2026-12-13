@@ -1,45 +1,46 @@
-# Submission
+# MedMinistral 3B
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Team lead: @andrewslabmd
 
-## Track
+Track: `ft-mistral` · Best-use tracks: `modal`, `lovable` · Public branch: `work`
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+Parent: `mistralai/Ministral-3-3B-Instruct-2512-BF16`
 
-## What changed and why
+We converted existing biomedical image annotations into descriptions and questions. We used Halo to fine-tune the language layers with LoRA while keeping the vision encoder and projector fixed. On Eval-1500, the number of correct task answers rose from 112 to 356 out of 750.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+## Results
 
-## Result
+Each task and context question carries equal weight. Context credit is the fraction of annotated fields answered correctly. We selected this weighting after inspecting results. Each paired pass used one H100, greedy decoding, batch size 16 and a 2,048-token limit. The training seed was 20261209.
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+| Evaluation seed | Ministral | MedMinistral |
+|---|---:|---:|
+| 1210 | 21.79 | 66.94 |
+| 1211 | 21.79 | 66.94 |
+| 1212 | 21.79 | 66.94 |
+| Mean out of 100 | 21.79 | 66.94 |
 
-## How to reproduce
+## Reproduction
+
+From the submitted checkout, [recover the missing examples](mmbu/RECOVERY.md) from publisher sources and [prepare each split](mmbu/TRAINING.md#inputs). Use a new `OUTPUT` directory outside the checkout for each command.
+
+Run training on eight H100s.
 
 ```bash
-# the one command from run.command in submission.yaml
+MMBU_REFERENCE_ROOT="$TRAIN_SUPPLEMENT" torchrun --standalone --nproc_per_node=8 --module competition.mmbu.scripts.training.train --live-list "$TRAIN_DATA/train.json.gz" --config competition/mmbu/medministral-200k.yaml --cache "$CACHE" --output-dir "$OUTPUT" --staged-pictures "$TRAIN_DATA/pictures.sqlite"
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+For evaluation, set `MODEL` to the parent above or `andrewslabmd/MedMinistral-3B`. Set `SEED` to one evaluation seed. Each call generates and grades one model’s answers on one H100 and prints the score.
 
-## What it builds on
+```bash
+python -m competition.mmbu.evaluate --model "$MODEL" --seed "$SEED" --data "$EVAL_DATA" --output "$OUTPUT" --grade
+```
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+To recompute both scores offline from the [recorded grades](evidence/), run `python competition/evidence/verify.py`.
 
-## Limits
+## Sources and limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+We used the MMBU task format and Gemma 4 31B IT for text grading. The [study](docs/writeup.md) reports comparisons and limitations. We used the evaluation during development and some videos span splits. A complete rerun requires access to the [original sources](docs/dataset-card.md). The evaluation does not establish clinical performance.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @andrewslabmd, 2026-12-10

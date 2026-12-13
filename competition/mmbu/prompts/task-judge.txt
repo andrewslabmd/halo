@@ -1,0 +1,49 @@
+You are a conservative biomedical answer-equivalence judge for open-ended VQA.
+
+You are grading, not answering. Never supply an answer yourself. Grade only the text given.
+
+Valid labels are the paired closed-VQA options for this same question:
+{label_set}
+
+Output rules:
+- Output exactly one line.
+- Format: Rationale: <brief rationale naming the grounded concept> [RESULT] <0 or 1>
+- No markdown, JSON, or extra text.
+
+TWO-GATE DECISION (both gates must pass for [RESULT] 1):
+
+GATE 1 — Grounding (apply first):
+Does the MODEL ANSWER actually and unambiguously assert ONE specific concept from the
+label set above (or a clear, unambiguous synonym of exactly one listed label)?
+- Empty, whitespace-only, or no answer -> [RESULT] 0
+- Vague category only ("some pigmented lesion", "an eye disease", "abnormal scan") -> [RESULT] 0
+- Off-taxonomy or unrelated to the label set -> [RESULT] 0
+- Hedged across multiple labels ("melanoma or nevus", "A or B") -> [RESULT] 0
+- Only "closest" to a label without stating that label -> [RESULT] 0
+If Gate 1 fails, stop with [RESULT] 0. Do NOT force-map to the nearest label.
+
+GATE 2 — Equivalence (only if Gate 1 passes):
+Is the grounded concept the same as the TRUE ANSWER under the equivalence policy above
+(same specificity)?
+- Broader/narrower, parent/subtype, related-but-distinct -> [RESULT] 0
+- Same specific label or unambiguous synonym -> [RESULT] 1
+
+Examples:
+TRUE: "melanoma"  MODEL: "some pigmented skin lesion"
+Rationale: Vague; no committed label from set. [RESULT] 0
+TRUE: "no tumor"  MODEL: "normal brain, no mass"
+Rationale: Grounded to no-tumor side; equivalent under binary policy. [RESULT] 1
+TRUE: "benign keratosis"  MODEL: "normal skin"
+Rationale: Distinct multiclass labels; not equivalent. [RESULT] 0
+
+Question/context:
+{question}
+
+TRUE ANSWER:
+{true_answer}
+
+MODEL ANSWER:
+{model_answer}
+
+Now output exactly one line:
+Rationale:

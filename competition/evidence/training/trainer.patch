@@ -1,0 +1,132 @@
+diff --git a/competition/mmbu/scripts/overlays/draw_overlays.py b/competition/mmbu/scripts/overlays/draw_overlays.py
+index e1424d84..fb5e2211 100644
+--- a/competition/mmbu/scripts/overlays/draw_overlays.py
++++ b/competition/mmbu/scripts/overlays/draw_overlays.py
+@@ -16 +15,0 @@ from scipy.ndimage import distance_transform_cdt, distance_transform_edt
+-from competition.mmbu.mmbu.figure_cues import drawing_identity, figure_text
+@@ -670,3 +669 @@ def counted_box_strokes(areas, size, width):
+-def draw_question_input(
+-    s3, record, question, original, seed=None, *, shown=None, region_style=None, footprints=None, mark_style=None
+-):
++def draw_question_input(s3, record, question, original, seed=None, *, shown=None, region_style=None, footprints=None):
+@@ -680 +677 @@ def draw_question_input(
+-        return shown, figure_text(question) if question.get("figure_cues") else question.get("question")
++        return shown, question.get("question")
+@@ -688,2 +685 @@ def draw_question_input(
+-    identity = drawing_identity(question)
+-    name, named = mark_choice(identity, seed) if mark_style is None else mark_style
++    name, named = mark_choice(question, seed)
+@@ -691,3 +687,2 @@ def draw_question_input(
+-    geometry = list(
+-        question_footprints(s3, record, question, original.size, shown.size) if footprints is None else footprints
+-    )
++    geometry = list(question_footprints(s3, record, question, original.size, shown.size)
++                    if footprints is None else footprints)
+@@ -702 +697 @@ def draw_question_input(
+-        or (region_fill_choice(identity, seed) if region_style is None else region_style == "fill")
++        or (region_fill_choice(question, seed) if region_style is None else region_style == "fill")
+diff --git a/competition/mmbu/scripts/training/build_list.py b/competition/mmbu/scripts/training/build_list.py
+index 7bbe3969..6e2a7d9c 100644
+--- a/competition/mmbu/scripts/training/build_list.py
++++ b/competition/mmbu/scripts/training/build_list.py
+@@ -21 +20,0 @@ from competition.mmbu.scripts.index.s3_ledger import read_ledger
+-from competition.mmbu.scripts.release.holdout import Holdout
+@@ -57 +56 @@ from .eval_holdout import EvalHoldout, source_identity
+-from .paths import DATA_DOCS, DEV, REFERENCE_ROOT
++from .paths import DATA_DOCS, DEV
+@@ -115,3 +114 @@ def archives(store, live, workers):
+-                store.client.download_file(
+-                    BUCKET, ref["key"], str(temporary), Config=TransferConfig(max_concurrency=4)
+-                )
++                store.client.download_file(BUCKET, ref["key"], str(temporary), Config=TransferConfig(max_concurrency=4))
+@@ -180 +176,0 @@ def collect_dataset(store, row, release, seed, shard_limit, keep, decisions):
+-                and not reference.get("revised_counts")
+@@ -520,3 +516 @@ def validate_manifest(document):
+-    archive = REFERENCE_ROOT / "holdout.zip"
+-    public = Holdout(archive, pool_checksum) if archive.is_file() else None
+-    if public is None and pool_checksum and sha256(POOL_FILE.read_bytes()) != pool_checksum:
++    if pool_checksum and sha256(POOL_FILE.read_bytes()) != pool_checksum:
+@@ -530,4 +524 @@ def validate_manifest(document):
+-        held = (
+-            public.contains(dataset, item) if public else item in test_pool(dataset) or publisher_test(dataset, item)
+-        )
+-        if held:
++        if item in test_pool(dataset) or publisher_test(dataset, item):
+diff --git a/competition/mmbu/scripts/training/live_examples.py b/competition/mmbu/scripts/training/live_examples.py
+index 3c2590a7..2e34aaae 100644
+--- a/competition/mmbu/scripts/training/live_examples.py
++++ b/competition/mmbu/scripts/training/live_examples.py
+@@ -20 +20 @@ from competition.mmbu.mmbu.context_answers import targets
+-from competition.mmbu.mmbu.figure_cues import figure_text
++from competition.mmbu.scripts.audit.sample_images import render
+@@ -204,3 +203,0 @@ def load_picture(s3, record, *, open_picture=open_input):
+-    # Staged inputs already contain the rendered pixels and need no video or DICOM decoders.
+-    from competition.mmbu.scripts.audit.sample_images import render  # noqa: PLC0415
+-
+@@ -289 +286 @@ def render_example(client, record, kind, source, seed, *, original=None, footpri
+-            text = figure_text(source)
++            text = source["question"]
+diff --git a/competition/mmbu/scripts/training/sources.py b/competition/mmbu/scripts/training/sources.py
+index 1e21c4c4..38b0e121 100644
+--- a/competition/mmbu/scripts/training/sources.py
++++ b/competition/mmbu/scripts/training/sources.py
+@@ -32 +31,0 @@ REVISION = "counting-question-revision"
+-WORDING = "question-wording-v1"
+@@ -107,2 +105,0 @@ class Sources:
+-        if not BUCKET and client is None:
+-            raise ValueError("The live source reader needs a source release with a configured bucket")
+@@ -121,7 +118 @@ class Sources:
+-        live = [row for row in rows if row["status"] == "live"]
+-        pin = json.loads((DATA_DOCS / "current-question-release.json").read_text())
+-        for row in live:
+-            expected = pin["datasets"].get(row["dataset"])
+-            if expected and [r.get("sha256") for r in refs(row, "question")] != [expected]:
+-                raise ValueError(f"Active question release differs for {row['dataset']}")
+-        return sha256(payload), live
++        return sha256(payload), [row for row in rows if row["status"] == "live"]
+@@ -235,12 +226 @@ class Sources:
+-        if form == WORDING:
+-            manifest = self.manifest(reference)
+-            if (
+-                manifest["format"] != WORDING
+-                or manifest["dataset"] != dataset
+-                or sum(manifest["counts"].values()) != reference["records"]
+-                or sum(obj["records"] for obj in manifest["objects"]) != reference["records"]
+-            ):
+-                raise ValueError(f"Question wording manifest differs from ledger for {dataset}")
+-            for obj in manifest["objects"]:
+-                yield object_ref(obj), obj["locator"], "revision"
+-        elif form == REVISION:
++        if form == REVISION:
+diff --git a/competition/mmbu/scripts/training/train.py b/competition/mmbu/scripts/training/train.py
+index 517aa383..3fe8d405 100644
+--- a/competition/mmbu/scripts/training/train.py
++++ b/competition/mmbu/scripts/training/train.py
+@@ -17 +16,0 @@ from transformers.utils.output_capturing import select_hidden_states
+-from halo.checkpoint.weights_source import weights_read_at
+@@ -22 +20,0 @@ from .build_list import validate_manifest
+-from .continuation import ContinueAdapter
+@@ -93 +91 @@ class LiveCollator:
+-def halo_training(list_path, config_path, cache, output_dir, *, staged=None, init_adapter=None):
++def halo_training(list_path, config_path, cache, output_dir, *, staged=None):
+@@ -136 +134 @@ def halo_training(list_path, config_path, cache, output_dir, *, staged=None, ini
+-    def callbacks(args, training_config, model, context, **kwargs):
++    def callbacks(*args, **kwargs):
+@@ -139,4 +137 @@ def halo_training(list_path, config_path, cache, output_dir, *, staged=None, ini
+-        result = [*build_callbacks(args, training_config, model, context, **kwargs), EpochDrawing()]
+-        if init_adapter is not None:
+-            result.append(ContinueAdapter(init_adapter, weights_read_at(model)))
+-        return result
++        return [*build_callbacks(*args, **kwargs), EpochDrawing()]
+@@ -157 +151,0 @@ def main():
+-    parser.add_argument("--init-adapter", type=Path, help="Start a fresh schedule from a language LoRA directory")
+@@ -160,8 +154 @@ def main():
+-    halo_training(
+-        args.live_list,
+-        args.config,
+-        args.cache,
+-        args.output_dir,
+-        staged=args.staged_pictures,
+-        init_adapter=args.init_adapter,
+-    )
++    halo_training(args.live_list, args.config, args.cache, args.output_dir, staged=args.staged_pictures)

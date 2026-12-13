@@ -1,0 +1,46 @@
+{
+  "judge": "google/gemma-4-31B-it",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "method": "Blind text equivalence for each task and annotated context field. Raw text fallback for unparseable responses. Best box IoU at least 0.5 for localization.",
+  "seed": 1210,
+  "generation": "greedy, 256 tokens, thinking disabled",
+  "bootstrap": 10000,
+  "predictions": {
+    "base-1210": "fc448ce0c524ca5083fbbd0b0c78431dd0643923ee8432c9c0075c06324ec8d2",
+    "tuned-1210": "063b379ceb4d168c191e75cd6ac027ff8bfd58a35ccc1cf9d6c44694f39ae79f",
+    "base-1211": "fc448ce0c524ca5083fbbd0b0c78431dd0643923ee8432c9c0075c06324ec8d2",
+    "tuned-1211": "063b379ceb4d168c191e75cd6ac027ff8bfd58a35ccc1cf9d6c44694f39ae79f",
+    "base-1212": "fc448ce0c524ca5083fbbd0b0c78431dd0643923ee8432c9c0075c06324ec8d2",
+    "tuned-1212": "063b379ceb4d168c191e75cd6ac027ff8bfd58a35ccc1cf9d6c44694f39ae79f",
+    "continuation": "c61ac304db828f17787891daf5bbc608cf4448c3cbc21649e9f136ce59cd47ac",
+    "astra": "78e99173b93349b1d5e4cfecb49bca91299c9d248d5dc66fb74bfb4526b62f2a",
+    "gemma": "d4a87293fa0cfe478915efbe9c56a302711b02688a815abb2e1611e8fd5e43b9",
+    "medgemma": "76d4c88d6c6d033c583f8139933279133ccf831d97919a9f39fe363b67ddbedf",
+    "opus": "37564cf4a3f073019bfd8c2a977a1fa4690e1145e80a9e23170ac80e4c3949f3",
+    "qwen2": "8b400238e72841704f76b9364eed3d4b1ed575a2a2584bd4c7321591c34bd85c",
+    "qwen4": "1c3b7d1453c2c63d93a6b2c5fc2c107dd01f01a974171bfcd6e6a828c5d76980"
+  },
+  "rawVerdictHashes": {
+    "batch-1": "5813674c0b4defb8e47c1478e6a7bae6aa98845c1a8dbe4ad53611a89a3d7cde",
+    "batch-2": "aa78be84b3c802af5e38ded23960e18180f4d723a863074097d6d925dd34a595"
+  },
+  "plainTerminalVerdictIds": [],
+  "commands": {
+    "verify": "python competition/evidence/verify.py",
+    "intervals": "python competition/evidence/intervals.py",
+    "paired": "python -m competition.evidence.grade --data \"$EVAL_DATA\" --paired \"$WORK/paired\" --infer \"$WORK/judge-replies.jsonl\"",
+    "single": "python -m competition.mmbu.evaluate --model \"$MODEL\" --seed \"$SEED\" --data \"$EVAL_DATA\" --output \"$OUTPUT\" --grade"
+  },
+  "sha256": {
+    "README.md": "68dddd24a4fababd549a18efe5e426283c945bfcb5b0bd57a18992ad69f34db2",
+    "decisions.csv.gz": "b013c8750ac751386634e9dbd0695cf5affb53c1130c03d3e4c5b82ac912024a",
+    "grade.py": "e9187716e2ba94f5292f9716a4b8b26952158a63c2fd506fcbf0af80105cba24",
+    "inference.json": "acf510d7828e43e3214dec18f51c667093f9667cd37fbc7ce3a5404dff8c814e",
+    "intervals.py": "3807c347bfa5a0dd01bbbd1a47ecc8cb55c7cc97902506f795af614da4a53a15",
+    "sources.csv": "2461f8043d3c46b14a932890c5a3ed82f1fd67035c079e78652eade831a63f47",
+    "statistics.json": "2af6e59f1adfc23fe91f44c8e7ee9c1189153c92ae1bce12882369c2dafa5dd8",
+    "summary.json": "dfac73ddf1655d6c45e353e43cad829177eb43855bffba4d4914cebe75205ace",
+    "training.csv": "3f6311df3cabd472ed36509de6cc9e76681b725f6f649fe160dd2b9fd558b05e",
+    "verify.py": "a63d7a512cf2668f57b61c8cbf1e78e8b92f4907db47dc37e2d7ba6e1f38aa47"
+  }
+}

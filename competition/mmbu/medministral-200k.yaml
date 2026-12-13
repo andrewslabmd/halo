@@ -1,0 +1,33 @@
+assistant_message_template: '[/INST]'
+conversation_field: prompt
+dataloader_num_workers: 4
+dataset:
+- mmbu-live-list
+eval_strategy: 'no'
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 0.0001
+logging_first_step: true
+logging_steps: 10
+lora_alpha: 32
+lora_r: 16
+lora_target_modules: .*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))
+lr_scheduler_type: cosine
+max_length: 8192
+model_name_or_path: mistralai/Ministral-3-3B-Instruct-2512-BF16
+model_revision: ef287ce8b4b5f858eaf679e9d6402265beb8624f
+num_train_epochs: 1.0
+output_dir: /tmp/halo-mmbu-checkpoints
+packing: false
+per_device_train_batch_size: 1
+remove_unused_columns: false
+report_to: none
+save_only_model: false
+save_steps: 6250
+save_strategy: steps
+save_total_limit: 3
+seed: 20261209
+use_liger_kernel: false
+use_peft: true
+warmup_steps: 0.02

@@ -1,0 +1,3 @@
+Output format: After your rationale, output only the concise class label
+as JSON, for example {"answer": "glioblastoma"}. Do not
+include a letter, rationale, or additional explanation in the JSON.

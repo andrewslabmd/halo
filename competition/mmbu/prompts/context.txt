@@ -1,0 +1,18 @@
+Look at the image provided and identify the following metadata:
+{fields}.
+Predict each field from visual evidence in the image only.
+If a field genuinely cannot be determined, return `unknown`.
+Also give a short **perception rationale** describing the visible
+evidence supporting your metadata predictions. Keep this concise and
+focused on observable image properties.
+Return machine-readable JSON only:
+{
+"predicted_metadata": {
+"<field>": "..."
+},
+"perception_rationale": "..."
+}
+The keys inside predicted_metadata must correspond exactly to the
+requested metadata fields named below. Do not include additional
+text outside this JSON structure.
+Requested metadata fields for this example: {fields}
