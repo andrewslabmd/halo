@@ -4,43 +4,43 @@ The White Circle Halo Competition entry uses the original adapter at step 6,250.
 
 ## Inputs
 
-Run from the submitted checkout on the Halo Hopper 1.3.0 image pinned below. Set `WORK` to an absolute path outside the checkout. Use a fresh directory for each output. To evaluate the released adapter, prepare only the evaluation split. To train it, prepare the training split.
+Run the commands from the repository root on the `work` branch, inside the [Halo Hopper 1.3.0 image](#training). Use Bash and a fresh working directory outside the checkout. Keep the same shell for the following steps. If training from scratch, skip to [training inputs](#training-inputs).
 
-Follow the [recovery guide](RECOVERY.md) to obtain the original images or views and annotations from their publishers. Some sources require separate access. Set `ORIGINALS` to your local source directory. Set `DATA` to the extracted [evaluation release](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Eval) for `SPLIT=eval` or [training release](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Train) for `SPLIT=train`. Run the following commands once per required split, changing `SPLIT` and `DATA` together.
+For evaluation, download [Eval-1500](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Eval). This ZIP contains all 1,500 questions and answers, 750 images, 209 marked views and the overlay data. It is the only dataset download needed for scoring.
 
 ```bash
-SPLIT=eval
-mkdir -p "$WORK"
-SUPPLEMENT="$WORK/$SPLIT-supplement"
-ANSWERS="$WORK/$SPLIT-answers.jsonl"
-python -m competition.mmbu.scripts.release.prepare --data "$DATA" --verify-available
-python -m competition.mmbu.scripts.release.passages "$DATA" "$ANSWERS" --download
-python -m competition.mmbu.scripts.release.restore --data "$DATA" --originals "$ORIGINALS" --passages "$ANSWERS" --output "$SUPPLEMENT"
-python -m competition.mmbu.scripts.release.prepare --data "$DATA" --supplement "$SUPPLEMENT" --output "$WORK/$SPLIT-inputs"
+set -e
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/medministral.XXXXXXXX")
+echo "$WORK"
+EVAL_URL=https://huggingface.co/datasets/andrewslabmd/MedMinistral-Eval/resolve/25aebfdf4be2a0ee8781555fe646ccaea411b206
+curl -fLsS --retry 3 "$EVAL_URL/eval-1500-full.zip" -o "$WORK/eval-1500-full.zip"
+(cd "$WORK" && echo "9b9327c9394072a118f9b5b027684831b6532ca94f2195d6c40869d01d655112  eval-1500-full.zip" | sha256sum -c -)
+python -m zipfile -e "$WORK/eval-1500-full.zip" "$WORK"
+EVAL_DATA="$WORK/eval-1500"
 ```
 
-The first check covers the files included in the release. The next steps recover answers from publisher captions and reconstruct the missing examples from local sources. The final command verifies the complete split and writes the inputs for the evaluator or trainer.
+The evaluator reads `eval-1500.json.gz`, `eval-overlays.json.gz` and `images/` from this directory.
 
 ## Evaluation
 
-The [manifest](../submission.yaml) scores one model and one seed per call. Use the prepared evaluation directory and one H100. The example below evaluates the parent. To evaluate MedMinistral, set `MODEL=andrewslabmd/MedMinistral-3B` or use a local adapter directory. Hub IDs also accept `org/repo@commit`. Use the same seed for both models. Any integer from 0 through 4294967295 works, including the reported seeds 1210, 1211 and 1212.
+The [manifest](../submission.yaml) scores one model and one seed per call. Use the prepared evaluation directory and one H100. The example below evaluates MedMinistral. For the parent, change `MODEL` to `mistralai/Ministral-3-3B-Instruct-2512-BF16`. Hub IDs also accept `org/repo@commit`. Use the same seed for both models. Any integer from 0 through 4294967295 works, including the reported seeds 1210, 1211 and 1212.
 
 ```bash
-EVAL_DATA="$WORK/eval-inputs"
-MODEL=mistralai/Ministral-3-3B-Instruct-2512-BF16
+EVAL_DATA="$WORK/eval-1500"
+MODEL=andrewslabmd/MedMinistral-3B
 SEED=1210
 OUTPUT="$WORK/scores/$MODEL/$SEED"
 python -m competition.mmbu.evaluate --model "$MODEL" --seed "$SEED" --data "$EVAL_DATA" --output "$OUTPUT" --grade
 ```
 
-The command generates answers, releases GPU memory, then grades the answers. It prints one JSON object with `score` out of 100 and writes `score.json`, `run.json`, `predictions.jsonl` and `judge-replies.jsonl` to the new directory. Use a fresh `OUTPUT` for every invocation. To check the manifest without loading weights, replace `--grade` with `--dry-run`.
+The command generates answers, releases GPU memory, then grades the answers. It prints one JSON object with `score` out of 100 and writes `score.json`, `run.json`, `predictions.jsonl` and `judge-replies.jsonl` to the new directory. Use a fresh `OUTPUT` for every invocation. To validate the evaluation manifest without loading weights, replace `--grade` with `--dry-run`. Expect 1,500 questions, 750 pictures and 157 datasets.
 
 ### All three paired passes
 
 To generate all six sets of answers and grade them together, use the paired mode.
 
 ```bash
-EVAL_DATA="$WORK/eval-inputs"
+EVAL_DATA="$WORK/eval-1500"
 ADAPTER=andrewslabmd/MedMinistral-3B
 python -m competition.mmbu.evaluate --model "$ADAPTER" --data "$EVAL_DATA" --paired --output "$WORK/paired"
 python -m competition.evidence.grade --data "$EVAL_DATA" --paired "$WORK/paired" --infer "$WORK/judge-replies.jsonl"
@@ -95,9 +95,67 @@ shasum -a 256 competition/mmbu/scripts/training/train.py
 
 The trainer digest is `b104c7509ffbcd16e8e63db2341c9cafcdcc142ab39d7a293f490440ae8b820b`.
 
+## Training inputs
+
+Use the [training release](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Train/tree/e32057712131dfa48284c14159a9c399cf056ada) on a disk with at least 32 GB free for data preparation, plus space for model weights and checkpoints. Set `TMPDIR` to a writable directory on that disk before running this block. The six ZIPs contain all the training views. The staging tool also reads the indexed rows in the root database and checks the held-out split.
+
+```bash
+set -e
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/medministral.XXXXXXXX")
+echo "$WORK"
+DATA="$WORK/train"
+TRAIN_URL=https://huggingface.co/datasets/andrewslabmd/MedMinistral-Train/resolve/e32057712131dfa48284c14159a9c399cf056ada
+mkdir -p "$DATA/all-images"
+(
+  cd "$DATA"
+  curl -fLsS --retry 3 "$TRAIN_URL/SHA256SUMS" -o SHA256SUMS
+  for file in coverage.json sources.csv index.jsonl.gz conversations.jsonl.gz \
+      caption-credits.csv recovery.jsonl.gz splits.json holdout.zip pictures.sqlite \
+      all-images/conversations-full.jsonl.gz all-images/part-{01,02,03,04,05,06}.zip; do
+    curl -fLsS --retry 3 "$TRAIN_URL/$file" -o "$file"
+    grep -F "  $file" SHA256SUMS | sha256sum -c -
+  done
+  for file in all-images/part-{01,02,03,04,05,06}.zip; do
+    python -m zipfile -e "$file" all-images
+  done
+)
+```
+
+The staging tool reads the root conversation table and a separate file for 320 caption answers. This block copies those answers from the complete download and builds the training database.
+
+```bash
+python - "$DATA" "$WORK/answers.jsonl" <<'PY'
+import gzip
+import json
+import sys
+from pathlib import Path
+
+data = Path(sys.argv[1])
+with (
+    gzip.open(data / "index.jsonl.gz") as index,
+    gzip.open(data / "all-images/conversations-full.jsonl.gz") as full,
+    open(sys.argv[2], "x", encoding="utf-8") as out,
+):
+    for row, example in zip(map(json.loads, index), map(json.loads, full), strict=True):
+        if row["id"] != example["id"]:
+            raise ValueError("Training order differs from index")
+        if row["answer_status"] == "source_only":
+            print(json.dumps({"id": row["id"], "answer": example["conversation"][1]}), file=out)
+PY
+
+TRAIN_SUPPLEMENT="$WORK/train-supplement"
+TRAIN_DATA="$WORK/train-inputs"
+python -m competition.mmbu.scripts.release.restore --data "$DATA" --originals "$DATA/all-images" \
+  --passages "$WORK/answers.jsonl" --output "$TRAIN_SUPPLEMENT"
+python -m competition.mmbu.scripts.release.prepare --data "$DATA" --supplement "$TRAIN_SUPPLEMENT" \
+  --output "$TRAIN_DATA"
+```
+
+The final check should report `"rows_verified": 200000` and `"rows_missing": 0`. The `answers_included` count describes the root conversation table alone. Keep both output directories for training. The trainer reads `holdout.zip` from the supplement and `train.json.gz` and `pictures.sqlite` from the prepared inputs.
+
 ## Training command
 
-[Prepare the training split](#inputs) with `SPLIT=train`. The trainer checks the held-out picture lists in the restored supplement and reads the prepared training list and images on the same node.
+Run on one node with eight H100s. Use the same `WORK` directory as in [training inputs](#training-inputs).
 
 ```bash
 TRAIN_SUPPLEMENT="$WORK/train-supplement"

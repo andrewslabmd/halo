@@ -117,6 +117,6 @@ On Eval-1500, the model located 13 of 53 targets. In a dense fluorescence image 
 
 ## License, citation and resources
 
-The [adapter](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/adapter_model.safetensors) uses [Apache 2.0](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/LICENSE). Source datasets retain their own terms. Some original material requires separate access. See [credits](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/NOTICE) and [BibTeX](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/medministral.bib).
+The [adapter](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/adapter_model.safetensors) uses [Apache 2.0](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/LICENSE). Source datasets retain their own terms. The [dataset guide](dataset-card.md) links to the complete training and evaluation downloads. See [credits](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/NOTICE) and [BibTeX](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/medministral.bib).
 
 [Training data](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Train) · [Evaluation data](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Eval) · [Reproduction guide](https://github.com/andrewslabmd/halo/tree/work/competition/mmbu/TRAINING.md) · [File checksums](https://huggingface.co/andrewslabmd/MedMinistral-3B/blob/main/SHA256SUMS)

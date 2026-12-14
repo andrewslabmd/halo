@@ -21,25 +21,23 @@ Each task and context question carries equal weight. Context credit is the fract
 
 ## Reproduction
 
-From the submitted checkout, [recover the missing examples](mmbu/RECOVERY.md) from publisher sources and [prepare each split](mmbu/TRAINING.md#inputs). Use a new `OUTPUT` directory outside the checkout for each command.
+To check both scores offline, run `python competition/evidence/verify.py` from the repository root.
 
-Run training on eight H100s.
-
-```bash
-MMBU_REFERENCE_ROOT="$TRAIN_SUPPLEMENT" torchrun --standalone --nproc_per_node=8 --module competition.mmbu.scripts.training.train --live-list "$TRAIN_DATA/train.json.gz" --config competition/mmbu/medministral-200k.yaml --cache "$CACHE" --output-dir "$OUTPUT" --staged-pictures "$TRAIN_DATA/pictures.sqlite"
-```
-
-For evaluation, set `MODEL` to the parent above or `andrewslabmd/MedMinistral-3B`. Set `SEED` to one evaluation seed. Each call generates and grades one model’s answers on one H100 and prints the score.
+For fresh evaluation on one H100, [download and extract Eval-1500](mmbu/TRAINING.md#inputs). Set `EVAL_DATA` to the extracted `eval-1500` directory. Use the parent above or `andrewslabmd/MedMinistral-3B` for `MODEL`, one evaluation seed for `SEED` and a new `OUTPUT` directory for each call.
 
 ```bash
 python -m competition.mmbu.evaluate --model "$MODEL" --seed "$SEED" --data "$EVAL_DATA" --output "$OUTPUT" --grade
 ```
 
-To recompute both scores offline from the [recorded grades](evidence/), run `python competition/evidence/verify.py`.
+For training on eight H100s, [prepare the full training set](mmbu/TRAINING.md#training-inputs) and use the [training paths](mmbu/TRAINING.md#training-command).
+
+```bash
+MMBU_REFERENCE_ROOT="$TRAIN_SUPPLEMENT" torchrun --standalone --nproc_per_node=8 --module competition.mmbu.scripts.training.train --live-list "$TRAIN_DATA/train.json.gz" --config competition/mmbu/medministral-200k.yaml --cache "$CACHE" --output-dir "$OUTPUT" --staged-pictures "$TRAIN_DATA/pictures.sqlite"
+```
 
 ## Sources and limits
 
-We used the MMBU task format and Gemma 4 31B IT for text grading. The [study](docs/writeup.md) reports comparisons and limitations. We used the evaluation during development and some videos span splits. A complete rerun requires access to the [original sources](docs/dataset-card.md). The evaluation does not establish clinical performance.
+We used the MMBU task format and Gemma 4 31B IT for text grading. The [study](docs/writeup.md) reports comparisons and limitations. We used the evaluation during development and some videos span splits. Both [datasets](docs/dataset-card.md) include the images and answers used in the study. The evaluation does not establish clinical performance.
 
 ## Acknowledgment
 

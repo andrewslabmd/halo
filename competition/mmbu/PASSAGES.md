@@ -1,8 +1,8 @@
-# Restore caption answers
+# Optional caption checks
 
-The training split has 320 answers marked `source_only` and the evaluation split has 14. The original captions come from [MultiCaRe 3.0.1](https://zenodo.org/records/20416562) and [MedICaT](https://github.com/allenai/medicat). Use the publisher terms for these materials and keep the recovered text local.
+The complete [training and evaluation downloads](../docs/dataset-card.md) contain the caption answers. To verify them against the original publications, use the root conversation tables. These identify 320 training answers and 14 evaluation answers as `source_only`. They come from [MultiCaRe 3.0.1](https://zenodo.org/records/20416562) and [MedICaT](https://github.com/allenai/medicat).
 
-From the repository root, use the [input preparation steps](TRAINING.md#inputs). Set `DATA` to the extracted directory for one split and `ANSWERS` to a new local JSONL path outside the checkout. Caption recovery uses only the Python standard library and three release files, `coverage.json`, `index.jsonl.gz` and `conversations.jsonl.gz`.
+From the repository root, follow [source reconstruction](RECOVERY.md). Set `DATA` to the root of one downloaded dataset repository and `ANSWERS` to a new local JSONL path outside the checkout. Caption recovery uses only the Python standard library and three release files, `coverage.json`, `index.jsonl.gz` and `conversations.jsonl.gz`.
 
 ```bash
 python -m competition.mmbu.scripts.release.passages "$DATA" "$ANSWERS" --download
@@ -22,6 +22,6 @@ python -m competition.mmbu.scripts.release.passages "$DATA" "$ANSWERS" \
 
 ## Use the answers
 
-Pass `--passages "$ANSWERS"` to the [restore command](TRAINING.md#inputs). Each line contains `id` and `answer` for one missing answer. Training answers keep their original formatting, including JSON strings for whole-figure questions.
+Pass `--passages "$ANSWERS"` to the [restore command](RECOVERY.md#assemble-one-split). Each line contains `id` and `answer` for one caption answer. Training answers keep their original formatting, including JSON strings for whole-figure questions.
 
 The tool verifies the publisher tables and release files with SHA-256. It joins each image to its native filename. For MedICaT, either caption transcription can match. For MultiCaRe descriptions, the released stem precedes the finding from the caption. Each answer must reproduce the recorded hash of the complete training conversation or evaluation example. The tool checks every answer before creating a new output file and refuses to overwrite existing files.

@@ -72,9 +72,9 @@ We used the evaluation during development. Of 750 task prompts, 439 reused wordi
 
 ## Reproduction and credits
 
-The [recovery guide](../mmbu/RECOVERY.md) lists the source files needed for each question. For material distributed by its publisher, the scripts recover the caption text, render local images and annotations and check the hashes of the resulting inputs. Some sources require separate access.
+The [run guide](../mmbu/TRAINING.md) shows how to evaluate the adapter with the [full test set](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Eval) or repeat training with the [full training set](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Train). The [dataset guide](dataset-card.md) describes the files and links to the [279-source register](../mmbu/DATA-SOURCES.md).
 
-The [run guide](../mmbu/TRAINING.md) covers the parent, recipe and evaluation commands. The [dataset card](dataset-card.md) lists the available material and the original sources needed for a complete rerun. See the [279-source register](../mmbu/DATA-SOURCES.md) and [recorded decisions](../evidence/). The eight featured examples in the [interactive study](https://huggingface.co/spaces/andrewslabmd/MedMinistral) show saved answers from seed 1210. The separate browser demo runs quantized weights locally.
+The [recorded grades](../evidence/) reproduce the scores offline. The eight featured examples in the [interactive study](https://huggingface.co/spaces/andrewslabmd/MedMinistral) show saved answers from seed 1210. The separate browser demo runs quantized weights locally.
 
 ## Platforms used
 

@@ -1,6 +1,6 @@
 # MedMinistral data sources
 
-The 274 training sources and 157 evaluation sources overlap by 152. Each count below is a number of conversations. Each picture has two. All 279 sources are credited here, including five used only for evaluation. The per-item index records the version and selected item. See the [dataset card](../docs/dataset-card.md) for retrieval and exclusions.
+The 274 training sources and 157 evaluation sources overlap by 152. Each count below is a number of conversations. Each picture has two. All 279 sources are credited here, including five used only for evaluation. The per-item index records the version and selected item. See the [dataset card](../docs/dataset-card.md) for the complete downloads and split definitions.
 
 | Source | Train | Eval | Recorded terms | Citation |
 |---|---:|---:|---|---|

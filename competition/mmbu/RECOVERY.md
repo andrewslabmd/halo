@@ -1,6 +1,8 @@
-# Reconstruct the datasets
+# Optional reconstruction from publisher files
 
-Run from the submitted Halo checkout with the dependencies in the [run guide](TRAINING.md). Each dataset download contains the prompts in their original order, an index, checksums and the images cleared for distribution. The training download includes 45,424 images. The evaluation download includes 258. The source register in each download lists the publisher, version and access conditions for the other images. Some require registration or a data agreement.
+For evaluation or training, use the [complete evaluation ZIP](TRAINING.md#inputs) or the [complete training download](TRAINING.md#training-inputs). Both include the model inputs and answers.
+
+The steps below are for checking how a view or caption was derived from the publisher's files. They use the root tables in the [training](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Train) or [evaluation](https://huggingface.co/datasets/andrewslabmd/MedMinistral-Eval) repository. The plan identifies inputs outside those tables, including inputs already in the full archives. Run from the submitted checkout. For this route, use the [source decoding dependencies](live-training-requirements.txt) and the access terms in the [source register](DATA-SOURCES.md).
 
 ## Identify the source files
 
@@ -12,7 +14,7 @@ python -m competition.mmbu.scripts.release.restore --data "$DATA" --plan --outpu
 python "$DATA/sources.py" "$DATA" --source endovis2018
 ```
 
-The plan lists each missing input, with a publisher link, native identifier, file or member, view selectors, original dimensions and hashes. Two questions can share an image. Reuse the same source view. The publisher files and annotations stay local.
+The plan lists each input to reconstruct, with a publisher link, native identifier, file or member, view selectors, original dimensions and hashes. Two questions can share an image. Reuse the same source view. The publisher files and annotations stay local.
 
 ## Supply the images
 
@@ -33,6 +35,6 @@ python -m competition.mmbu.scripts.release.prepare --data "$DATA" --supplement "
 
 For evaluation, append `--download-endovis` to the second command to retrieve nine selected frames and their annotations directly. The [passage guide](PASSAGES.md) explains how to recover the 320 training and 14 evaluation answers from the original caption records offline.
 
-The training supplement contains a staged database and a hash index of the frozen holdout. The final training directory uses the same read-only database through a hard link when supported. Keep the supplement for the training split check. Set `TRAIN_SUPPLEMENT` to the supplement and `TRAIN_DATA` to the inputs directory. For evaluation set `EVAL_DATA` to the evaluation inputs directory. The [training and scoring commands](TRAINING.md) use the complete splits.
+The training supplement contains a staged database and a hash index of the frozen holdout. The final training directory uses the same read-only database through a hard link when supported. Keep the supplement for the training split check. Set `TRAIN_SUPPLEMENT` to the supplement and `TRAIN_DATA` to the inputs directory. For evaluation set `EVAL_DATA` to the evaluation inputs directory. Keep these paths when using the [training and scoring commands](TRAINING.md).
 
 The final check requires all 200,000 training examples or all 1,500 evaluation examples. Publisher availability and authorization are separate from the hash checks. A correct hash confirms the exact model input. It does not grant redistribution rights.
